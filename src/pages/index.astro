@@ -1,0 +1,171 @@
+---
+/*
+  Página de inicio de BLOK (ruta "/").
+  TC2: cuatro gadgets distintos integrados en la plantilla.
+*/
+import Layout from "../layouts/Layout.astro";
+import Contenedor from "../components/ui/Contenedor.astro";
+import GaleriaInstagram from "../components/gadgets/GaleriaInstagram.astro";
+import Cifras from "../components/gadgets/Cifras.astro";
+import AntesDespues from "../components/gadgets/AntesDespues.astro";
+import Preguntas from "../components/gadgets/Preguntas.astro";
+
+const servicios = [
+  {
+    numero: "01",
+    titulo: "Identidad",
+    texto: "Logos, colores y tipografía que se reconocen de lejos.",
+    fondo: "bg-marca text-marca-contraste",
+  },
+  {
+    numero: "02",
+    titulo: "Señalética",
+    texto: "Rótulos y sistemas para que nadie se pierda.",
+    fondo: "bg-superficie text-texto",
+  },
+  {
+    numero: "03",
+    titulo: "Carteles",
+    texto: "Afiches de un solo golpe de vista.",
+    fondo: "bg-texto-suave text-marca-contraste",
+  },
+];
+---
+
+<Layout title="BLOK · Estudio de diseño en Quito">
+  <section class="border-b-[3px] border-borde">
+    <div class="grid lg:grid-cols-2">
+      <div class="flex flex-col justify-center gap-6 p-6 sm:p-8 md:p-14">
+        <p class="text-sm font-bold tracking-widest text-texto-suave uppercase">
+          Estudio de diseño · Quito
+        </p>
+        <h1 class="font-titulos text-5xl leading-[0.9] uppercase sm:text-6xl md:text-8xl">
+          Forma.<br />Color.<br /><span class="text-marca">Función.</span>
+        </h1>
+        <p class="max-w-md text-lg">
+          Diseño gráfico directo, sin adornos. Cada bloque tiene una razón de estar.
+        </p>
+        <a
+          href="#contacto"
+          class="w-fit bg-marca px-6 py-3 font-bold text-marca-contraste uppercase shadow-marca transition borde-marca hover:translate-x-1 hover:translate-y-1 hover:shadow-none motion-reduce:transition-none"
+        >
+          Hablemos
+        </a>
+      </div>
+      <div
+        aria-hidden="true"
+        class="grid min-h-[22rem] grid-cols-3 grid-rows-3 gap-[3px] border-t-[3px] border-borde bg-texto lg:border-t-0 lg:border-l-[3px]"
+      >
+        <div class="col-span-2 row-span-2 bg-marca"></div>
+        <div class="bg-fondo"></div>
+        <div class="row-span-2 bg-superficie"></div>
+        <div class="bg-fondo"></div>
+        <div class="bg-texto-suave"></div>
+        <div class="bg-fondo"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="estudio" class="border-b-[3px] border-borde bg-superficie">
+    <Contenedor class="py-16 md:py-24">
+      <p class="max-w-4xl font-titulos text-3xl leading-tight uppercase md:text-5xl">
+        Creemos que el buen diseño se entiende en tres segundos.
+      </p>
+    </Contenedor>
+  </section>
+
+  <section class="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6 md:py-20">
+    <div class="mb-10 max-w-2xl" data-revelar>
+      <p class="mb-3 text-sm font-bold tracking-widest text-texto-suave uppercase">Ideas en movimiento</p>
+      <h2 class="font-titulos text-4xl uppercase md:text-6xl">Universo BLOK</h2>
+      <p class="mt-4 max-w-xl text-texto-suave">Una selección visual de composiciones, detalles y exploraciones gráficas del estudio.</p>
+    </div>
+    <GaleriaInstagram
+      usuario="blok.estudio"
+      fotos={[
+        { imagen: "/instagram/1.jpg", alt: "Exploración gráfica de identidad visual" },
+        { imagen: "/instagram/2.jpg", alt: "Composición de diseño editorial" },
+        { imagen: "/instagram/3.jpg", alt: "Detalle de una propuesta visual" },
+        { imagen: "/instagram/4.jpg", alt: "Estudio de color y tipografía" },
+        { imagen: "/instagram/5.jpg", alt: "Aplicación de diseño en una pieza gráfica" },
+        { imagen: "/instagram/6.jpg", alt: "Composición visual experimental" },
+      ]}
+    />
+  </section>
+
+  <section id="servicios" class="border-y-[3px] border-borde bg-superficie">
+    <Contenedor class="py-16 md:py-24">
+      <p class="mb-3 text-sm font-bold tracking-widest text-texto-suave uppercase">Lo que hacemos</p>
+      <h2 class="font-titulos text-4xl uppercase md:text-6xl">Servicios</h2>
+      <ul class="mt-10 grid gap-6 md:grid-cols-3" data-revelar-cascada>
+        {
+          servicios.map((s) => (
+            <li class:list={["p-6 shadow-marca borde-marca", s.fondo]}>
+              <p class="font-titulos text-5xl">{s.numero}</p>
+              <h3 class="mt-6 text-2xl uppercase">{s.titulo}</h3>
+              <p class="mt-2">{s.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </Contenedor>
+  </section>
+
+  <section class="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6 md:py-20">
+    <div class="mb-10 max-w-2xl" data-revelar>
+      <p class="mb-3 text-sm font-bold tracking-widest text-texto-suave uppercase">BLOK en números</p>
+      <h2 class="font-titulos text-4xl uppercase md:text-6xl">Diseño con intención</h2>
+      <p class="mt-4 text-texto-suave">Tres áreas de servicio, seis imágenes en la galería y una idea central: comunicar con claridad.</p>
+    </div>
+    <Cifras
+      lista={[
+        { valor: 3, texto: "áreas de servicio" },
+        { valor: 6, texto: "piezas en la galería" },
+        { valor: 1, texto: "idea: comunicar mejor" },
+      ]}
+    />
+  </section>
+
+  <section class="border-y-[3px] border-borde bg-superficie">
+    <Contenedor class="py-16 md:py-20">
+      <div class="mb-10 max-w-2xl" data-revelar>
+        <p class="mb-3 text-sm font-bold tracking-widest text-texto-suave uppercase">El valor de transformar</p>
+        <h2 class="font-titulos text-4xl uppercase md:text-6xl">De una idea a una solución</h2>
+        <p class="mt-4 text-texto-suave">Mueve el control para comparar las dos imágenes de la práctica.</p>
+      </div>
+      <div class="mx-auto max-w-3xl">
+        <AntesDespues
+          antes="/trabajos/antes.jpg"
+          despues="/trabajos/despues.jpg"
+          alt="Comparación visual antes y después de una propuesta de diseño"
+          textoAntes="Antes"
+          textoDespues="Después"
+        />
+      </div>
+    </Contenedor>
+  </section>
+
+  <section class="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6 md:py-20">
+    <div class="mb-10 max-w-2xl" data-revelar>
+      <p class="mb-3 text-sm font-bold tracking-widest text-texto-suave uppercase">Resolvemos tus dudas</p>
+      <h2 class="font-titulos text-4xl uppercase md:text-6xl">Preguntas frecuentes</h2>
+    </div>
+    <Preguntas
+      lista={[
+        { pregunta: "¿Qué tipo de proyectos desarrolla BLOK?", respuesta: "Trabajamos conceptos de identidad visual, señalética y carteles para comunicar ideas de forma clara." },
+        { pregunta: "¿Puedo solicitar una propuesta para mi negocio?", respuesta: "Sí. Cuéntanos qué necesitas, cuál es tu objetivo y qué información debe comunicar tu proyecto." },
+        { pregunta: "¿Cómo comienza un proyecto?", respuesta: "Primero conversamos sobre la necesidad, definimos el objetivo y organizamos una propuesta visual." },
+        { pregunta: "¿BLOK trabaja únicamente en Quito?", respuesta: "BLOK es un estudio ficticio planteado en Quito para esta práctica académica; los proyectos se presentan como ejercicios de diseño." },
+      ]}
+    />
+  </section>
+
+  <section id="contacto" class="border-t-[3px] border-borde bg-marca text-marca-contraste">
+    <Contenedor class="py-16 md:py-24">
+      <p class="mb-4 text-sm font-bold tracking-widest uppercase">¿Tienes una idea?</p>
+      <h2 class="max-w-3xl font-titulos text-5xl leading-[0.95] uppercase md:text-7xl">Hagamos que se entienda.</h2>
+      <p class="mt-6 max-w-xl text-lg">Cuéntanos qué quieres comunicar y encontremos la forma de hacerlo visible.</p>
+      <a href="mailto:hola@blok.ec" class="mt-8 inline-flex border-2 border-current px-6 py-3 font-bold uppercase transition hover:bg-fondo hover:text-texto">Escribir a BLOK ↗</a>
+    </Contenedor>
+  </section>
+</Layout>

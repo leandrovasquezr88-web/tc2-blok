@@ -1,0 +1,22 @@
+TC2 GADGETS - BLOK
+
+La página integra cuatro gadgets distintos de gadgets.zip:
+1. GaleriaInstagram: galería de seis imágenes en public/instagram/.
+2. Cifras: contadores de las tres áreas de servicio, seis piezas de galería y una idea central.
+3. AntesDespues: comparador interactivo con las imágenes de práctica en public/trabajos/.
+4. Preguntas: preguntas frecuentes desplegables.
+
+PARA ABRIR
+1. Descomprime este ZIP.
+2. Abre la carpeta tc2-blok en VS Code (la carpeta que contiene package.json).
+3. Abre Terminal > New Terminal.
+4. Ejecuta: npm install
+5. Ejecuta: npm run dev
+6. Abre http://localhost:4321
+
+ANTES DE ENTREGAR
+- Ejecuta npm run verificar y comprueba que termine sin errores.
+- Revisa el sitio en vista móvil (360 px) y escritorio.
+- La cuenta de Instagram `blok.estudio` es un nombre de demostración; cámbialo por el usuario que corresponda o por uno aprobado para la práctica.
+- BLOK es una marca ficticia de la plantilla. Las preguntas y textos son contenido demostrativo, no reseñas ni resultados comerciales reales.
+- El entorno de empaquetado no pudo completar la instalación de dependencias ni ejecutar la compilación; verifica npm run verificar en tu equipo antes de entregar.
